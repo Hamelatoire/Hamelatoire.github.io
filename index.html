@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamelatoire: free, open-source audio plugins</title>
+  <meta name="description" content="Free, open-source audio plugins written in Rust: a guitar and bass tuner, a loudness meter, a spectrum analyzer and more. VST3 and CLAP for Windows, macOS and Linux, plus Audio Unit on macOS.">
+  <meta property="og:title" content="Hamelatoire audio plugins">
+  <meta property="og:description" content="Free, open-source audio plugins in VST3, CLAP and Audio Unit formats.">
+  <meta property="og:image" content="https://hamelatoire.github.io/open-spectrum-analyzer/screenshots/plugin-analyzer.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><span class="brand-mark"></span>Hamelatoire</a>
+    <nav>
+      <a href="#plugins">Plugins</a>
+      <a href="#formats">Formats</a>
+      <a href="https://github.com/Hamelatoire">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <h1>Free audio plugins,<br>open source all the way down.</h1>
+      <p class="lede">Small, focused tools for musicians and engineers. Written in Rust, licensed under the GPL, and free to use in any DAW on Windows, macOS and Linux.</p>
+      <ul class="tags">
+        <li>VST3</li><li>CLAP</li><li>Audio Unit</li><li>Windows</li><li>macOS</li><li>Linux</li><li>GPL-3.0</li>
+      </ul>
+    </div>
+
+    <section id="plugins">
+      <div class="wrap">
+        <h2>Plugins</h2>
+        <p class="sub">Each one has its own page with downloads and install steps.</p>
+
+        <div class="plugins">
+          <article class="plugin">
+            <a class="thumb" href="https://hamelatoire.github.io/open-guitar-tuner/">
+              <img src="https://hamelatoire.github.io/open-guitar-tuner/screenshots/plugin-bass.png" alt="Open Guitar Tuner set to a 4-string bass" loading="lazy">
+            </a>
+            <div class="body">
+              <h3><a href="https://hamelatoire.github.io/open-guitar-tuner/">Open Guitar Tuner</a></h3>
+              <p>A guitar and bass tuner with a needle and a strobe. Tunes down to a 5-string bass's low B, with chromatic mode and preset tunings.</p>
+              <ul class="meta"><li>Tuner</li><li>VST3 · CLAP · AU</li></ul>
+              <div class="links">
+                <a class="button primary" href="https://hamelatoire.github.io/open-guitar-tuner/#download">Download</a>
+                <a class="button" href="https://github.com/Hamelatoire/open-guitar-tuner">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin">
+            <a class="thumb" href="https://hamelatoire.github.io/open-loudness-meter/">
+              <img src="https://hamelatoire.github.io/open-loudness-meter/screenshots/plugin.png" alt="Open Loudness Meter reading a signal against a -14 LUFS target" loading="lazy">
+            </a>
+            <div class="body">
+              <h3><a href="https://hamelatoire.github.io/open-loudness-meter/">Open Loudness Meter</a></h3>
+              <p>An EBU R128 meter: momentary, short-term and integrated loudness, loudness range, true peak, and targets for streaming and broadcast.</p>
+              <ul class="meta"><li>Metering</li><li>VST3 · CLAP · AU</li></ul>
+              <div class="links">
+                <a class="button primary" href="https://hamelatoire.github.io/open-loudness-meter/#download">Download</a>
+                <a class="button" href="https://github.com/Hamelatoire/open-loudness-meter">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin">
+            <a class="thumb" href="https://hamelatoire.github.io/open-spectrum-analyzer/">
+              <img src="https://hamelatoire.github.io/open-spectrum-analyzer/screenshots/plugin-analyzer.png" alt="Open Spectrum Analyzer showing a bass-heavy spectrum" loading="lazy">
+            </a>
+            <div class="body">
+              <h3><a href="https://hamelatoire.github.io/open-spectrum-analyzer/">Open Spectrum Analyzer</a></h3>
+              <p>A real-time spectrum and sonogram from 20 Hz to 20 kHz, with averaging, slope, mid/side analysis, peak meters and a stereo width meter.</p>
+              <ul class="meta"><li>Analysis</li><li>VST3 · CLAP · AU</li></ul>
+              <div class="links">
+                <a class="button primary" href="https://hamelatoire.github.io/open-spectrum-analyzer/#download">Download</a>
+                <a class="button" href="https://github.com/Hamelatoire/open-spectrum-analyzer">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="plugin soon">
+            <div class="thumb placeholder" aria-hidden="true">
+              <svg viewBox="0 0 240 120" width="240" height="120">
+                <path d="M10 60 Q 40 10 70 60 T 130 60" fill="none" stroke="currentColor" stroke-width="3"/>
+                <g fill="currentColor">
+                  <rect x="150" y="30" width="18" height="10" rx="2"/>
+                  <rect x="172" y="50" width="28" height="10" rx="2"/>
+                  <rect x="204" y="70" width="22" height="10" rx="2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Open Pitch to MIDI <span class="badge">Coming soon</span></h3>
+              <p>Turns guitar and bass into MIDI notes, so you can play synths and samplers from your instrument.</p>
+              <ul class="meta"><li>MIDI</li><li>VST3 · CLAP</li></ul>
+              <div class="links">
+                <a class="button" href="https://github.com/Hamelatoire/open-pitch-to-midi">Follow on GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="wrap">
+        <h2>Works where you do</h2>
+        <p class="sub">Every plugin is built for all three platforms from the same source.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Windows</h3>
+            <p>VST3 and CLAP. Use the installer, or copy them into your plugin folders yourself.</p>
+          </div>
+          <div class="card">
+            <h3>macOS</h3>
+            <p>VST3, CLAP and Audio Unit as a universal build for Apple silicon and Intel.</p>
+          </div>
+          <div class="card">
+            <h3>Linux</h3>
+            <p>VST3 and CLAP for x86-64, for Bitwig, Reaper, Ardour and other hosts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>All plugins are free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>. Built with <a href="https://github.com/robbert-vdh/nih-plug">nih-plug</a>. VST is a trademark of Steinberg Media Technologies GmbH.</p>
+  </footer>
+</body>
+</html>
