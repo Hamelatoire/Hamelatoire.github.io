@@ -37,11 +37,12 @@
 
         <div class="bundle" id="bundle">
           <div>
-            <h3>Get them all at once on Windows</h3>
-            <p>The Open Plugins Bundle installs every released plugin in one go. Tick the plugins and formats (VST3, CLAP) you want, and it puts them where every host looks. A new bundle comes out within a day of any plugin's release.</p>
+            <h3>Get them all at once</h3>
+            <p>The Open Plugins Bundle installs every released plugin in one go, on Windows (VST3, CLAP) and macOS (VST3, CLAP, Audio Unit). Tick the plugins and formats you want, and it puts them where every host looks. A new bundle comes out within a day of any plugin's release.</p>
           </div>
           <div class="links">
-            <a class="button primary" href="https://github.com/hamelatoire-plugins/open-plugins-bundle/releases/latest">Download the bundle</a>
+            <a class="button primary" id="bundle-windows" href="https://github.com/hamelatoire-plugins/open-plugins-bundle/releases/latest">Download for Windows</a>
+            <a class="button primary" id="bundle-macos" href="https://github.com/hamelatoire-plugins/open-plugins-bundle/releases/latest" hidden>Download for macOS</a>
             <a class="button" href="https://github.com/hamelatoire-plugins/open-plugins-bundle">Source</a>
           </div>
         </div>
@@ -521,7 +522,7 @@
           </div>
           <div class="card">
             <h3>macOS</h3>
-            <p>VST3, CLAP and Audio Unit as a universal build for Apple silicon and Intel.</p>
+            <p>VST3, CLAP and Audio Unit as a universal build for Apple silicon and Intel. Copy them into your plugin folders, or use the <a href="#bundle">all-in-one bundle</a>.</p>
           </div>
           <div class="card">
             <h3>Linux</h3>
@@ -535,5 +536,29 @@
   <footer class="wrap foot">
     <p>All plugins are free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a>. Built with <a href="https://codeberg.org/RustAudio/nice-plug">nice-plug</a>. VST is a trademark of Steinberg Media Technologies GmbH.</p>
   </footer>
+
+  <script>
+    // Points the bundle buttons at the latest release's installers. The macOS button stays
+    // hidden until a release has the .pkg; offline or rate limited, the links go to the
+    // releases page.
+    (async () => {
+      try {
+        const response = await fetch("https://api.github.com/repos/hamelatoire-plugins/open-plugins-bundle/releases/latest", {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!response.ok) return;
+        const assets = (await response.json()).assets || [];
+        const find = (pattern) => assets.find((asset) => pattern.test(asset.name));
+        const windows = find(/-windows-setup\.exe$/);
+        const macos = find(/-macos\.pkg$/);
+        if (windows) document.getElementById("bundle-windows").href = windows.browser_download_url;
+        if (macos) {
+          const link = document.getElementById("bundle-macos");
+          link.href = macos.browser_download_url;
+          link.hidden = false;
+        }
+      } catch {}
+    })();
+  </script>
 </body>
 </html>
